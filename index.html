@@ -1,6 +1,10 @@
 <!DOCTYPE html>
-<title>Get On Co Website</title>
-<meta name="claude:search" content="Draft website for Get On Co, a music school and rehearsal studio. Tabbed pages for lessons, gigs, gear rental, surf band camp, the studio, the team, WhatsApp booking, contact and FAQs. Dark stage look with yellow accents, cartoon characters and black-and-white gig photography.">
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Get On Co | Music lessons &amp; rehearsal studio, Cape Town</title>
+<meta name="claude:search" content="Draft website for Get On Co, a music school and rehearsal studio. One scrolling page with sections for lessons, gigs, gear rental, surf band camp, the studio, the team, WhatsApp booking, contact and FAQs. Dark stage look with yellow accents, cartoon characters and black-and-white gig photography.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <!-- SEO: on the live site, each tab becomes its own page with its own title, e.g.
      "Get On Music | Music lessons in Westlake, Cape Town", "Get On Gear | Instrument rental Cape Town" -->
@@ -129,8 +133,12 @@ a{color:inherit}
 .pill svg{width:18px;height:18px;flex:none}
 
 /* ---------- views ---------- */
-.view{animation:fadein .25s ease}
+html{scroll-padding-top:var(--headh,150px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.view{position:relative}
 @keyframes fadein{from{opacity:.4}to{opacity:1}}
+/* phones: lighter header and no blur layers, so scrolling stays smooth */
+@media (max-width:760px){.site-head{background:var(--stage);backdrop-filter:none;-webkit-backdrop-filter:none}.beam,.dots{display:none}.view{animation:none}.site-head .bar{padding-block:8px}.logo img{height:34px}.tabs{padding-bottom:8px;-webkit-overflow-scrolling:touch}.tabs a{padding:7px 12px}.tabs a small{display:none}}
 .page-head{position:relative;overflow:clip;padding-block:clamp(40px,7vw,80px) clamp(28px,4vw,44px);border-bottom:1px solid var(--line)}
 .page-head .beam{position:absolute;top:-30%;height:150%;filter:blur(26px);pointer-events:none}
 .page-head .b1{left:62%;width:170px;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 72%);transform:rotate(18deg)}
@@ -179,7 +187,7 @@ section.block + section.block{border-top:1px solid var(--line)}
 .hero-photo [data-face]{width:56%;max-width:270px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
 .hero-photo .tag{position:absolute;top:16px;right:16px;background:var(--yellow);color:var(--stage);font-family:var(--mono);font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(3deg)}
 [data-face]>svg,[data-face]>img{width:100%;height:auto;display:block}
-.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo.pic{border:0}
 .photo.pic .cap{color:var(--chalk);background:linear-gradient(0deg,rgba(13,13,13,.75),transparent);left:0;right:0;bottom:0;padding:28px 14px 12px}
 
@@ -366,7 +374,7 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
 .foot-top a:hover{color:var(--yellow)}
 .ig-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .ig-tile{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--raised)}
-.ig-tile img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .2s}
+.ig-tile img{width:100%;height:100%;object-fit:cover;transition:transform .2s}
 .ig-tile:hover img{transform:scale(1.04)}
 @media (max-width:760px){.ig-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mail{color:var(--yellow);font-weight:700;overflow-wrap:anywhere;user-select:all}
@@ -417,7 +425,7 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
 <main id="main">
 
 <!-- ================= HOME ================= -->
-<div class="view" data-view="home">
+<div class="view" id="home" data-view="home">
   <section class="hero" aria-labelledby="hero-h">
     <div class="beam b1"></div><div class="beam b2"></div><div class="dots"></div>
     <div class="wrap hero-grid">
@@ -495,7 +503,7 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
 </div>
 
 <!-- ================= GET ON MUSIC ================= -->
-<div class="view" data-view="music" hidden>
+<div class="view" id="music" data-view="music">
   <header class="page-head"><div class="beam b1"></div><div class="beam b2"></div><div class="dots"></div>
     <div class="wrap"><div>
       <span class="eyebrow sage">Lessons</span>
@@ -595,7 +603,7 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
 </div>
 
 <!-- ================= GET ON STAGE ================= -->
-<div class="view" data-view="stage" hidden>
+<div class="view" id="stage" data-view="stage">
   <header class="page-head"><div class="beam b1"></div><div class="beam b2"></div><div class="dots"></div>
     <div class="wrap"><div>
       <span class="eyebrow sage">Performances</span>
@@ -636,8 +644,8 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
     <div class="wrap">
       <div class="head"><div><span class="eyebrow">On stage</span><h2>Better together.<br><span class="y">Louder together.</span></h2></div><p>Shots from our nights at Café Roux.</p></div>
       <div class="gallery">
-        <div class="photo pic"><img src="img/p06.jpg" alt="Two guitarists playing under the Get On Stage sign" loading="lazy" decoding="async"><span class="cap">Get On Stage, Café Roux</span></div>
-        <div class="photo pic"><img src="img/p02.jpg" alt="Drum kit in front of the Get On neon sign" loading="lazy" decoding="async"></div>
+        <div class="photo pic"><img src="img/p06.jpg" alt="Two guitarists playing under the Get On Stage sign" loading="lazy" decoding="async" style="object-position:50% 0"><span class="cap">Get On Stage, Café Roux</span></div>
+        <div class="photo pic"><img src="img/p25.jpg" alt="Drum kit in front of the Get On neon sign" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
         <div class="photo pic"><img src="img/p10.jpg" alt="Close-up of hands on a guitar fretboard" loading="lazy" decoding="async"></div>
         <div class="photo pic"><img src="img/p32.jpg" alt="Hands on a piano keyboard" loading="lazy" decoding="async"></div>
         <div class="photo pic"><img src="img/p38.jpg" alt="Bass player on stage" loading="lazy" decoding="async"></div>
@@ -647,7 +655,7 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
 </div>
 
 <!-- ================= GET ON GEAR ================= -->
-<div class="view" data-view="gear" hidden>
+<div class="view" id="gear" data-view="gear">
   <header class="page-head"><div class="beam b1"></div><div class="beam b2"></div><div class="dots"></div>
     <div class="wrap"><div>
       <span class="eyebrow sage">Rentals</span>
@@ -677,7 +685,7 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
 </div>
 
 <!-- ================= GET ON BOARD ================= -->
-<div class="view" data-view="board" hidden>
+<div class="view" id="board" data-view="board">
   <header class="page-head"><div class="beam b1"></div><div class="beam b2"></div><div class="dots"></div>
     <div class="wrap"><div>
       <span class="eyebrow sage">Surf band camp</span>
@@ -704,7 +712,7 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
 </div>
 
 <!-- ================= CO STUDIO ================= -->
-<div class="view" data-view="studio" hidden>
+<div class="view" id="studio" data-view="studio">
   <header class="page-head"><div class="beam b1"></div><div class="beam b2"></div><div class="dots"></div>
     <div class="wrap"><div>
       <span class="eyebrow sage">Location &amp; rehearsals</span>
@@ -745,14 +753,14 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
         <div class="photo pic"><img src="img/p26.jpg" alt="Guitars and basses on stands in the studio" loading="lazy" decoding="async"></div>
         <div class="photo pic"><img src="img/p27.jpg" alt="Drum kit in the rehearsal room" loading="lazy" decoding="async"></div>
         <div class="photo pic"><img src="img/p39.jpg" alt="Full drum kit in the rehearsal room" loading="lazy" decoding="async"></div>
-        <div class="photo pic"><img src="img/p25.jpg" alt="Drum kit and amps by the Get On sign" loading="lazy" decoding="async"></div>
+        <div class="photo pic"><img src="img/p29.jpg" alt="Electronic drum kit and keyboard in the lesson room" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>
 </div>
 
 <!-- ================= GUS & CO ================= -->
-<div class="view" data-view="gus" hidden>
+<div class="view" id="gus" data-view="gus">
   <section class="block" aria-labelledby="gus-h">
     <div class="wrap bio">
       <div class="portrait"><img src="data:image/jpeg;base64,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" alt="Gus Warden, founder of Get On Co, in a black cap"></div>
@@ -810,7 +818,7 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
 </div>
 
 <!-- ================= BOOK ================= -->
-<div class="view" data-view="book" hidden>
+<div class="view" id="book" data-view="book">
   <header class="page-head"><div class="dots"></div>
     <div class="wrap"><div>
       <span class="eyebrow">Book on WhatsApp</span>
@@ -873,7 +881,7 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
   </section>
 </div>
 <!-- ================= CONTACT ================= -->
-<div class="view" data-view="contact" hidden>
+<div class="view" id="contact" data-view="contact">
   <header class="page-head"><div class="beam b1"></div><div class="beam b2"></div><div class="dots"></div>
     <div class="wrap"><div>
       <span class="eyebrow">Contact us</span>
@@ -920,7 +928,7 @@ footer .wrap{padding-block:52px 36px;display:grid;gap:36px}
   </section>
 </div>
 <!-- ================= FAQ ================= -->
-<div class="view" data-view="faq" hidden>
+<div class="view" id="faq" data-view="faq">
   <section class="block" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="head"><div><span class="eyebrow">Questions parents ask</span><h2 id="faq-h">Good to <span class="y">know</span></h2></div></div>
@@ -1012,21 +1020,21 @@ document.head.appendChild(ev);})();
 function paintFaces(root){ (root||document).querySelectorAll('[data-face]').forEach(function(el){ if(!el.firstChild) el.innerHTML=face(el.dataset.face); }); }
 paintFaces();
 
-/* ---------- tab routing ---------- */
-const VIEWS=['home','music','stage','gear','board','studio','gus','book','contact','faq'];
-const SUB={'enrol-form':'music','stage-nights':'stage'};
-function route(){
-  let h=(location.hash||'').slice(1); let target=null;
-  if(SUB[h]){ target=h; h=SUB[h]; }
-  if(VIEWS.indexOf(h)<0) h='home';
-  document.querySelectorAll('.view').forEach(function(v){ v.hidden=v.dataset.view!==h; });
-  document.querySelectorAll('.tabs a').forEach(function(a){ if(a.getAttribute('href')==='#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  const cur=document.querySelector('.tabs a[aria-current]'); if(cur && cur.scrollIntoView) cur.scrollIntoView({block:'nearest',inline:'center'});
-  if(target){ const t=document.getElementById(target); if(t){ const y=t.getBoundingClientRect().top+window.scrollY-140; window.scrollTo(0,y); return; } }
-  window.scrollTo(0,0);
-}
-window.addEventListener('hashchange',route);
-route();
+/* ---------- one long page: tabs jump to sections, the current section is highlighted ---------- */
+(function(){
+  const head=document.querySelector('.site-head'), tabs=[].slice.call(document.querySelectorAll('.tabs a'));
+  function setHead(){ document.documentElement.style.setProperty('--headh',(head?head.offsetHeight:0)+'px'); }
+  setHead(); window.addEventListener('resize',setHead);
+  function mark(id){
+    tabs.forEach(function(a){ if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    const cur=document.querySelector('.tabs a[aria-current]');
+    if(cur){ const t=cur.parentElement, cr=cur.getBoundingClientRect(), tr=t.getBoundingClientRect(); t.scrollLeft+=cr.left-tr.left-(t.clientWidth-cr.width)/2; }
+  }
+  const io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); }); },{rootMargin:'-35% 0px -60% 0px'});
+  document.querySelectorAll('.view[id]').forEach(function(v){ io.observe(v); });
+  mark('home');
+  if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(function(){ el.scrollIntoView(); },0); }
+})();
 
 /* ---------- audience messaging ---------- */
 const AUD={
@@ -1171,3 +1179,5 @@ $('enrolForm').addEventListener('submit',function(e){
 $('enrolCopy').addEventListener('click',function(){copy(enrolMsg,null,$('enrolCopy'));});
 })();
 </script>
+</body>
+</html>
